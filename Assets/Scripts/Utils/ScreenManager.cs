@@ -18,7 +18,7 @@ namespace v_hero
             {
                 if (instance == null)
                 {
-                    instance = FindObjectOfType<ScreenManager>();
+                    instance = FindAnyObjectByType<ScreenManager>();
 
                     if (instance == null)
                     {

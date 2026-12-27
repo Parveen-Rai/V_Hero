@@ -19,7 +19,7 @@ namespace v_hero
         void Update()
         {
             Vector2 movement = new Vector2(fixedJoystick.Horizontal, fixedJoystick.Vertical) * speed * Time.deltaTime;
-            transform.Translate(Mathf.Clamp(movement.x, LevelManager.minX, LevelManager.maxX), Mathf.Clamp(movement.y, LevelManager.minY, LevelManager.maxY), transform.position.z);
+            transform.Translate(movement.x, movement.y, transform.position.z);
             transform.position = new Vector3(Mathf.Clamp(transform.position.x, LevelManager.minX, LevelManager.maxX), Mathf.Clamp(transform.position.y, LevelManager.minY, LevelManager.maxY), transform.position.z);
         }
     }

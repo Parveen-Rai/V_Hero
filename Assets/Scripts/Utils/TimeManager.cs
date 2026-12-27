@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace v_hero
@@ -18,7 +16,7 @@ namespace v_hero
             {
                 if (instance == null)
                 {
-                    instance = FindObjectOfType<TimeManager>();
+                    instance = FindAnyObjectByType<TimeManager>();
 
                     if (instance == null)
                     {
@@ -45,6 +43,7 @@ namespace v_hero
         public void UndoSlowMotion()
         {
             Time.timeScale = 1f;
+            Time.fixedDeltaTime = Time.timeScale * 0.2f;
         }
     }
 }

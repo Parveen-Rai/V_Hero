@@ -22,7 +22,7 @@ namespace v_hero
 
         public void PlaceBomb()
         {
-            _ = WeaponFactory.CreateExplosive("dynamite", player);
+            Explosive bomb = WeaponFactory.CreateExplosive("dynamite", player);
         }
     }
 }

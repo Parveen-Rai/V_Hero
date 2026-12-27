@@ -23,7 +23,7 @@ namespace v_hero
             {
                 if (instance == null)
                 {
-                    instance = FindObjectOfType<EventManager>();
+                    instance = FindAnyObjectByType<EventManager>();
 
                     if (instance == null)
                     {

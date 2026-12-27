@@ -16,7 +16,24 @@ namespace v_hero
         }
         protected override void Explode()
         {
+            var overlapExplosion = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
+            foreach (var item in overlapExplosion)
+            {
+                if (item.CompareTag("Enemy"))
+                {
+                    item.GetComponent<IEnemy>().UpdateHealth(damage);
+                }
+            }
+            this.Wait(0.5f, () =>
+            {
+                Destroy(this.gameObject);
+            });
+        }
 
+        void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, explosionRadius);
         }
     }
 }

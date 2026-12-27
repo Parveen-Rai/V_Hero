@@ -17,7 +17,7 @@ namespace v_hero
             {
                 if (instance == null)
                 {
-                    instance = FindObjectOfType<PopUpManager>();
+                    instance = FindAnyObjectByType<PopUpManager>();
 
                     if (instance == null)
                     {
